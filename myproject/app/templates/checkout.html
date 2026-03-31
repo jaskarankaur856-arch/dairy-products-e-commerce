@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body{
+            font-family: Arial;
+            margin:0;
+            padding:0;
+        }
+
+        header{
+            background:#2e8b57;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+        nav{
+            background:#333;
+            padding:10px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            margin:0 10px;
+            text-decoration:none;
+        }
+
+        nav a:hover{
+            color:yellow;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            margin-top:20px;
+        }
+
+        input, textarea{
+            width:100%;
+            padding:10px;
+            margin-bottom:10px;
+        }
+
+        button{
+            background:green;
+            color:white;
+            padding:10px;
+            border:none;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Checkout 💳</h1>
+</header>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'products' %}">Products</a>
+    <a href="{% url 'cart' %}">Cart</a>
+</nav>
+
+<div class="container">
+
+<h2>Order Summary</h2>
+
+{% for item in items %}
+    <p>{{ item.product.name }} - ₹{{ item.product.price }} × {{ item.quantity }}</p>
+{% endfor %}
+
+<h3>Total: ₹{{ total }}</h3>
+
+<hr>
+
+<h2>Enter Details</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Name:</label>
+    <input type="text" name="name" required>
+
+    <label>Address:</label>
+    <textarea name="address" required></textarea>
+
+    <label>Phone:</label>
+    <input type="text" name="phone" required>
+
+    <!-- ✅ CORRECT BUTTON -->
+    <button type="submit">Place Order</button>
+</form>
+
+</div>
+
+</body>
+</html>

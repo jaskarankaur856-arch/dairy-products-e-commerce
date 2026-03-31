@@ -1,0 +1,25 @@
+<html>
+<head>
+    <title>Edit Product</title>
+
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Edit Product</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="name" value="{{ product.name }}" placeholder="Product Name" required>
+
+        <input type="text" name="price" value="{{ product.price }}" placeholder="Price" required>
+
+        <textarea name="description" placeholder="Description">{{ product.description }}</textarea>
+
+        <button type="submit">Update Product</button>
+    </form>
+</div>
+
+</body>
+</html>

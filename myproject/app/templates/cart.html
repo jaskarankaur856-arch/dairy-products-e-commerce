@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            margin:0;
+            padding:0;
+        }
+
+        header{
+            background:#2e8b57;
+            color:white;
+            text-align:center;
+            padding:15px;
+        }
+
+        nav{
+            background:#333;
+            padding:10px;
+            text-align:center;
+        }
+
+        nav a{
+            color:white;
+            margin:0 10px;
+            text-decoration:none;
+        }
+
+        nav a:hover{
+            color:yellow;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            margin-top:20px;
+        }
+
+        table{
+            width:100%;
+            background:white;
+            border-collapse:collapse;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td{
+            padding:12px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        th{
+            background:#2e8b57;
+            color:white;
+        }
+
+        .btn{
+            padding:6px 10px;
+            border:none;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .remove{
+            background:red;
+        }
+
+        .checkout{
+            background:#2e8b57;
+            padding:10px 15px;
+            margin-top:20px;
+            display:inline-block;
+            text-decoration:none;
+            color:white;
+            border-radius:5px;
+        }
+
+        .empty{
+            text-align:center;
+            font-size:20px;
+            margin-top:50px;
+        }
+
+        @media(max-width:768px){
+            table, thead, tbody, th, td, tr{
+                display:block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Your Cart 🛒</h1>
+</header>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'products' %}">Products</a>
+    <a href="{% url 'checkout' %}">Checkout</a>
+</nav>
+
+<div class="container">
+
+{% if items %}
+
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Total</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>₹{{ item.product.price }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>₹{{ item.product.price|floatformat:0|add:item.quantity }}</td>
+
+        <td>
+            <a href="{% url 'remove_item' item.id %}">
+                <button class="btn remove">Remove</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Total Price: ₹{{ total }}</h3>
+
+<a href="{% url 'checkout' %}" class="checkout">Proceed to Checkout</a>
+
+{% else %}
+
+<div class="empty">
+    Your cart is empty 😢
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
